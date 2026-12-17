@@ -578,8 +578,8 @@ export default {
         { type: 'Input', label: '水印透明度', prop: 'waterMarkOpacity', rules: { required: true, type: 'number', min: 0.01, max: 0.99, float: 2 }},
         { type: 'Select', label: '页码是否显示', prop: 'pageShow', rules: { required: true }, options: this.selectUtil.yesNo, change: this.changePageShow },
         { type: 'Select', label: '页码显示位置', prop: 'pagePosition', rules: { required: true }, options: this.selectUtil.pdfPosition },
-        { type: 'Select', label: '是否水平分页', prop: 'horizontalPage', rules: { required: true }, options: this.selectUtil.yesNo, change: this.changeHorizontalPage },
-        { type: 'Input', label: '分页列', prop: 'horizontalPageColumn', rules: { required: true }},
+        { type: 'Select', label: '是否水平分页', prop: 'horizontalPage', rules: { required: false }, options: this.selectUtil.yesNo, change: this.changeHorizontalPage,show:false },
+        { type: 'Input', label: '分页列', prop: 'horizontalPageColumn', rules: { required: false },show:false},
         { type: 'Select', label: '固定表头', prop: 'fixedHeader', rules: { required: true }, options: this.selectUtil.yesNo, change: this.changeFixedHeader },
         { type: 'Input', label: '固定表头起始行', prop: 'fixedHeaderStart', rules: { required: true,type:'positiveInt'}},
         { type: 'Input', label: '固定表头结束行', prop: 'fixedHeaderEnd', rules: { required: true ,type:'positiveInt'}},
@@ -590,6 +590,13 @@ export default {
         { type: 'Input', label: '下边距', prop: 'bottomMargin', rules: { required: true ,type:'positiveInt'}},
         { type: 'Input', label: '字体缩放倍数', prop: 'fontMulti', rules: { required: true, type: 'number', min: 0.01, max: 10, float: 2 }},
         { type: 'Input', label: '行高缩放倍数', prop: 'rowheightMulti', rules: { required: true, type: 'number', min: 0.01, max: 10, float: 2 }},
+        { type: 'Select', label: '是否固定表尾', prop: 'fixedTail', rules: { required: true},options: this.selectUtil.yesNo, change: this.changeFixedTail},
+        { type: 'Input', label: '固定表尾行数', prop: 'fixedTailRows', rules: { required: false, type: 'positiveInt' }},
+        { type: 'Select', label: '是否是套打', prop: 'overPrint', rules: { required: true},options: this.selectUtil.yesNo, change: this.changeOverPrint},
+        { type: 'Input', label: '套打最大行高', prop: 'overPrintMaxRowHeight', rules: { required: true, type: 'number'}},
+        { type: 'Select', label: '最大行高是否忽略固定表头', prop: 'overPrintMaxRowHeightIgnoreFixedHeader', rules: { required: true},options: this.selectUtil.yesNo,},
+        { type: 'Select', label: '最大行高是否忽略固定表尾', prop: 'overPrintMaxRowHeightIgnoreFixedTail', rules: { required: true},options: this.selectUtil.yesNo, },
+        { type: 'Input', label: '每页套打条数', prop: 'overPrintPageRows', rules: { required: true,type:'positiveInt'}},
       ],
       settingFormData: {
         pageType: null, // 纸张类型
@@ -616,7 +623,14 @@ export default {
         topMargin:null,
         bottomMargin:null,
         fontMulti:1.0,
-        rowheightMulti:1.0
+        rowheightMulti:1.0,
+        fixedTail:2,
+        fixedTailRows:null,
+        overPrint:2,
+        overPrintMaxRowHeight:null,
+        overPrintMaxRowHeightIgnoreFixedHeader:null,
+        overPrintMaxRowHeightIgnoreFixedTail:null,
+        overPrintPageRows:5
       },
       defaultSettingFormData: {
         pageType: 2, // 纸张类型
@@ -642,8 +656,15 @@ export default {
         rightMargin:null,
         topMargin:null,
         bottomMargin:null,
-        fontMulti:1.0,
-        rowheightMulti:1.0
+        fontMulti:'1.0',
+        rowheightMulti:'1.0',
+        fixedTail:2,
+        fixedTailRows:null,
+        overPrint:2,
+        overPrintMaxRowHeight:null,
+        overPrintMaxRowHeightIgnoreFixedHeader:null,
+        overPrintMaxRowHeightIgnoreFixedTail:null,
+        overPrintPageRows:'5'
       },
       // modal 数据 end
       // modal 按钮 start
@@ -3914,12 +3935,19 @@ export default {
           printSettings.fixedHeaderStart = that.settingFormData.fixedHeaderStart
           printSettings.fixedHeaderEnd = that.settingFormData.fixedHeaderEnd
           printSettings.customMargin = that.settingFormData.customMargin
-          printSettings.leftMargin = that.settingFormData.leftMargin
-          printSettings.rightMargin = that.settingFormData.rightMargin
-          printSettings.topMargin = that.settingFormData.topMargin
-          printSettings.bottomMargin = that.settingFormData.bottomMargin
-          printSettings.fontMulti = that.settingFormData.fontMulti
-          printSettings.rowheightMulti = that.settingFormData.rowheightMulti
+          printSettings.leftMargin = that.settingFormData.leftMargin+""
+          printSettings.rightMargin = that.settingFormData.rightMargin+""
+          printSettings.topMargin = that.settingFormData.topMargin+""
+          printSettings.bottomMargin = that.settingFormData.bottomMargin+""
+          printSettings.fontMulti = that.settingFormData.fontMulti+""
+          printSettings.rowheightMulti = that.settingFormData.rowheightMulti+""
+          printSettings.fixedTail = that.settingFormData.fixedTail
+          printSettings.fixedTailRows = that.settingFormData.fixedTailRows+""
+          printSettings.overPrint = that.settingFormData.overPrint
+          printSettings.overPrintMaxRowHeight = that.settingFormData.overPrintMaxRowHeight+""
+          printSettings.overPrintMaxRowHeightIgnoreFixedHeader = that.settingFormData.overPrintMaxRowHeightIgnoreFixedHeader
+          printSettings.overPrintMaxRowHeightIgnoreFixedTail = that.settingFormData.overPrintMaxRowHeightIgnoreFixedTail
+          printSettings.overPrintPageRows = that.settingFormData.overPrintPageRows+""
           if (printSettings.horizontalPage == 1) {
             luckysheet.addLuckysheetDivider(printSettings.horizontalPageColumn)
           } else {
@@ -3932,6 +3960,10 @@ export default {
           that.changePageHeaderShow()
           that.changeWaterMarkShow()
           that.changePageShow()
+          that.changeFixedHeader()
+          that.changeCustomMargin()
+          that.changeFixedTail();
+          that.changeOverPrint();
           var obj = {
             value: printSettings
           }
@@ -4141,7 +4173,7 @@ export default {
           this.changePageHeaderShow();
           this.changeWaterMarkShow();
           this.changePageShow();
-          this.changeHorizontalPage();
+          // this.changeHorizontalPage();
         }
       } else if ('datasetChanged' == k) {
         this.getDataSets();
@@ -4500,8 +4532,8 @@ export default {
     },
     changeHorizontalPage() {
       if (this.settingFormData.horizontalPage == 1) {
-        this.settingModalForm[14].show = true
-        this.settingModalForm[14].rules.required = true
+        this.settingModalForm[14].show = false
+        this.settingModalForm[14].rules.required = false
       } else {
         this.settingModalForm[14].show = false
         this.settingModalForm[14].rules.required = false
@@ -4999,21 +5031,30 @@ export default {
         that.settingFormData.fixedHeaderStart = printSettings.fixedHeaderStart
         that.settingFormData.fixedHeaderEnd = printSettings.fixedHeaderEnd
         that.settingFormData.customMargin = printSettings.customMargin
-        that.settingFormData.leftMargin = printSettings.leftMargin
-        that.settingFormData.rightMargin = printSettings.rightMargin
-        that.settingFormData.topMargin = printSettings.topMargin
-        that.settingFormData.bottomMargin = printSettings.bottomMargin
-        that.settingFormData.fontMulti = printSettings.fontMulti
-        that.settingFormData.rowheightMulti = printSettings.rowheightMulti
+        that.settingFormData.leftMargin = printSettings.leftMargin+""
+        that.settingFormData.rightMargin = printSettings.rightMargin+""
+        that.settingFormData.topMargin = printSettings.topMargin+""
+        that.settingFormData.bottomMargin = printSettings.bottomMargin+""
+        that.settingFormData.fontMulti = printSettings.fontMulti+""
+        that.settingFormData.rowheightMulti = printSettings.rowheightMulti+""
+        that.settingFormData.fixedTail = printSettings.fixedTail
+        that.settingFormData.fixedTailRows = printSettings.fixedTailRows+""
+        that.settingFormData.overPrint = printSettings.overPrint
+        that.settingFormData.overPrintMaxRowHeight = printSettings.overPrintMaxRowHeight+""
+        that.settingFormData.overPrintMaxRowHeightIgnoreFixedHeader = printSettings.overPrintMaxRowHeightIgnoreFixedHeader
+        that.settingFormData.overPrintMaxRowHeightIgnoreFixedTail = printSettings.overPrintMaxRowHeightIgnoreFixedTail
+        that.settingFormData.overPrintPageRows = printSettings.overPrintPageRows+""
       } else {
         that.settingFormData = { ...that.defaultSettingFormData }
       }
       that.changePageHeaderShow()
       that.changeWaterMarkShow()
       that.changePageShow()
-      that.changeHorizontalPage()
+      // that.changeHorizontalPage()
       that.changeFixedHeader();
-      this.changeCustomMargin()
+      that.changeCustomMargin()
+      that.changeFixedTail();
+      that.changeOverPrint();
     },
     uploadFileClick(type) {
       this.uploadType = type
@@ -6033,6 +6074,36 @@ export default {
             }
           }
           luckysheet.refresh()
+        }
+      },
+      changeFixedTail(){
+        if (this.settingFormData.fixedTail == 1) {
+          this.settingModalForm[26].show = true
+          this.settingModalForm[26].rules.required = true
+        } else {
+          this.settingModalForm[26].show = false
+          this.settingModalForm[26].rules.required = false
+        }
+      },
+      changeOverPrint(){
+        if (this.settingFormData.overPrint == 1) {
+          this.settingModalForm[28].show = true
+          this.settingModalForm[28].rules.required = true
+          this.settingModalForm[29].show = true
+          this.settingModalForm[29].rules.required = true
+          this.settingModalForm[30].show = true
+          this.settingModalForm[30].rules.required = true
+          this.settingModalForm[31].show = true
+          this.settingModalForm[31].rules.required = true
+        } else {
+          this.settingModalForm[28].show = false
+          this.settingModalForm[28].rules.required = false
+          this.settingModalForm[29].show = false
+          this.settingModalForm[29].rules.required = false
+          this.settingModalForm[30].show = false
+          this.settingModalForm[30].rules.required = false
+          this.settingModalForm[31].show = false
+          this.settingModalForm[31].rules.required = false
         }
       },
   },
