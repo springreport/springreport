@@ -1387,6 +1387,7 @@ public class ReportExcelUtil {
                 mesExportExcel.getSheetConfigs().get(i).setWrapText(wrapText);
                 cellUtil.setCellValues(cellDatas,hyperlinks,borderInfos,null,mesExportExcel.getSheetConfigs().get(i).getMerge(),mesExportExcel.getSheetConfigs().get(i).getIsCoedit(), dataVerification,xxbtCells,true,barCodeCells,qrCodeCells,wrapText,noViewAuthCells);
                 cellUtil.setRowHeight(maxXAndY.get("maxX"), rowlen, rowhidden, wrapText);
+                cellUtil.setWrapTextRowHeight(maxXAndY.get("maxX"), rowlen, rowhidden, wrapText);
                 JSONObject rowlenObj = JSONObject.parseObject(JSONObject.toJSONString(rowlen));
                 JSONObject columnlenObj = JSONObject.parseObject(JSONObject.toJSONString(columnlen));
                 setImages(wb,sheet,images,columnlenObj,rowlenObj,rowhidden,colhidden,mesExportExcel.getImageInfos(),mesExportExcel.getBackImages());

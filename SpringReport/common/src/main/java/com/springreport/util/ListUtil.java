@@ -856,6 +856,33 @@ public class ListUtil {
 		return listDatas;
 	}
 	
+	/**
+     * 将 list 补齐到 targetMultiple 的倍数
+     * @param list 原列表
+     * @param targetMultiple 基数（如 10、20）
+     * @param filler 填充元素，一般为 null 或者 new 空实体
+     * @return 补齐后的新列表
+     */
+    public static <T> void padToMultiple(List<T> list, int targetMultiple, T filler) {
+        if (targetMultiple <= 0) {
+//            throw new IllegalArgumentException("倍数基数必须大于 0");
+        	return ;
+        }
+        if(ListUtil.isEmpty(list)) {
+        	return ;
+        }
+        int size = list.size();
+        int remainder = size % targetMultiple;
+        if (remainder == 0) {
+            return ;
+        }
+        int needAdd = targetMultiple - remainder;
+
+        for (int i = 0; i < needAdd; i++) {
+        	list.add(filler);
+        }
+    }
+	
 	public static void main(String[] args) {
 		 Integer[] arr = {1,2, 3, 4, 6, 8, 10, 11, 12, 15, 16};
 		    List<Integer> list = new ArrayList<>(Arrays.asList(arr));

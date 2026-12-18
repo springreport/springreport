@@ -158,4 +158,32 @@ public class ReportSheetPdfPrintSetting extends PageEntity {
     /** rowheight_multi - 行高缩放倍数 */
     @TableField("rowheight_multi")
     private Float rowheightMulti;
+    
+    /** fixed_tail - 固定表尾 1是 2否 */
+    @TableField("fixed_tail")
+    private Integer fixedTail;
+
+    /** fixed_tail_rows - 固定表尾行数 */
+    @TableField("fixed_tail_rows")
+    private Integer fixedTailRows;
+
+    /** over_print - 是否套打 1是 2否 */
+    @TableField("over_print")
+    private Integer overPrint;
+
+    /** over_print_max_row_height - 套打行高最大高度，如果有换行计算高度也不能超过此高度 */
+    @TableField("over_print_max_row_height")
+    private Float overPrintMaxRowHeight;
+
+    /** over_print_max_row_height_ignore_fixed_header - 套打行高最大高度是否忽略固定表头 1是 2否 */
+    @TableField("over_print_max_row_height_ignore_fixed_header")
+    private Integer overPrintMaxRowHeightIgnoreFixedHeader;
+
+    /** over_print_max_row_height_ignore_fixed_tail - 套打行高最大高度是否忽略固定表尾 1是 2否 */
+    @TableField("over_print_max_row_height_ignore_fixed_tail")
+    private Integer overPrintMaxRowHeightIgnoreFixedTail;
+
+    /** over_print_page_rows - 套打每页数据行数 */
+    @TableField("over_print_page_rows")
+    private Integer overPrintPageRows;
 }

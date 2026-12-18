@@ -174,6 +174,11 @@ public class LuckySheetCellUtil {
    					continue;
    				}
    			}
+   			if(rowlen.containsKey(i+"")) {
+   				float height = Float.parseFloat(String.valueOf(rowlen.get(i+"")))*0.75f;
+   				row.setHeightInPoints(height);
+   				continue;
+   			}
    			if(wrapText.containsKey("row_"+i+"")) {
    				int column = (int) wrapText.get("row_"+i+"");
    				int colspan = (int) wrapText.get("maxrow_"+i+"_colspan");
@@ -727,6 +732,8 @@ public class LuckySheetCellUtil {
 			if(cellConfig.containsKey(LuckySheetPropsEnum.FONTFAMILY.getCode())) {
 				String fontName = String.valueOf(cellConfig.get(LuckySheetPropsEnum.FONTFAMILY.getCode()));
 				font.setFontName(fontName);
+			}else {
+				font.setFontName("Times New Roman");
 			}
 			//是否加粗
 			if(cellConfig.containsKey(LuckySheetPropsEnum.BOLD.getCode())) {
@@ -875,6 +882,8 @@ public class LuckySheetCellUtil {
 			if(cellConfig.containsKey(LuckySheetPropsEnum.FONTSIZE.getCode())) {
 				String fontSize = String.valueOf(cellConfig.get(LuckySheetPropsEnum.FONTSIZE.getCode()));
 				font.setFontHeightInPoints(Short.parseShort(fontSize));
+			}else {//没有设置成默认字体大小 10
+				font.setFontHeightInPoints((short) 10);
 			}
 			if("2".equals(tb)) {
 				cellStyle.setWrapText(true);

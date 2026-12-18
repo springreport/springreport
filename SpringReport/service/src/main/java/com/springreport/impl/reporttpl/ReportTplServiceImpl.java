@@ -2982,7 +2982,7 @@ public class ReportTplServiceImpl extends ServiceImpl<ReportTplMapper, ReportTpl
 		ResPreviewData result = null;
 //		if(1 == reportTpl.getTplType().intValue())
 //		{//展示报表
-			result = this.generateLuckySheetReportData(mesGenerateReportDto,true,userInfoDto,reportTpl,false);
+			result = this.generateLuckySheetReportData(mesGenerateReportDto,true,userInfoDto,reportTpl,false,false);
 //		}else {
 //			//填报报表
 //			result = this.iReportTplFormsService.previewLuckysheetReportFormsData(mesGenerateReportDto,userInfoDto,reportTpl,true);
@@ -3009,7 +3009,7 @@ public class ReportTplServiceImpl extends ServiceImpl<ReportTplMapper, ReportTpl
 	 * @date 2022-02-09 05:33:57 
 	 */ 
 	private ResPreviewData generateLuckySheetReportData(MesGenerateReportDto mesGenerateReportDto,boolean isPagination
-			,UserInfoDto userInfoDto,ReportTpl reportTpl,boolean isExport) throws Exception{
+			,UserInfoDto userInfoDto,ReportTpl reportTpl,boolean isExport,boolean isPrint) throws Exception{
 		ResPreviewData resPreviewData = new ResPreviewData();
 		List<ResLuckySheetDataDto> sheetDatas = new ArrayList<>();
 //		ReportTpl reportTpl = this.getById(mesGenerateReportDto.getTplId());
@@ -3426,6 +3426,9 @@ public class ReportTplServiceImpl extends ServiceImpl<ReportTplMapper, ReportTpl
 							if(datasetSheets.containsKey(usedDataSet.get(i)) && datasetSheets.get(usedDataSet.get(i)).contains(sheets.get(t).getId())) {
 								paginationMap.put(usedDataSet.get(i), datasetPaginationCache.get(usedDataSet.get(i)));
 							}
+						}
+						if(printSettings != null && isPrint && printSettings.getOverPrint().intValue() == YesNoEnum.YES.getCode()) {
+							ListUtil.padToMultiple(datas, printSettings.getOverPrintPageRows(), new HashMap<String, Object>());
 						}
 						//获取数据集对应的变量
 						List<LuckysheetReportCell> variableCells = null;
@@ -12999,7 +13002,7 @@ public class ReportTplServiceImpl extends ServiceImpl<ReportTplMapper, ReportTpl
 		ResPreviewData resPreviewData = null;
 //		if(reportTpl.getTplType().intValue() == 1)
 //		{
-			resPreviewData = this.generateLuckySheetReportData(mesGenerateReportDto,mesGenerateReportDto.isPatination(),userInfoDto,reportTpl,true);
+			resPreviewData = this.generateLuckySheetReportData(mesGenerateReportDto,mesGenerateReportDto.isPatination(),userInfoDto,reportTpl,true,false);
 //		}else {
 //			resPreviewData = this.iReportTplFormsService.previewLuckysheetReportFormsData(mesGenerateReportDto,userInfoDto,reportTpl,mesGenerateReportDto.isPatination());
 //		}
@@ -14241,7 +14244,7 @@ public class ReportTplServiceImpl extends ServiceImpl<ReportTplMapper, ReportTpl
 		if (reportTpl == null) {
 			throw new BizException(StatusCode.FAILURE, MessageUtil.getValue("error.check.notexist", new String[] {"报表模板"}));
 		}
-		ResPreviewData resPreviewData = this.generateLuckySheetReportData(mesGenerateReportDto,true,userInfoDto,reportTpl,false);
+		ResPreviewData resPreviewData = this.generateLuckySheetReportData(mesGenerateReportDto,true,userInfoDto,reportTpl,false,false);
 		OnlineTpl onlineTpl = new OnlineTpl();
 		onlineTpl.setId(IdWorker.getId());
 		onlineTpl.setTplName(mesGenerateReportDto.getTplName());
@@ -14384,7 +14387,7 @@ public class ReportTplServiceImpl extends ServiceImpl<ReportTplMapper, ReportTpl
 		ResPreviewData resPreviewData = null;
 //		if(reportTpl.getTplType().intValue() == 1)
 //		{
-			resPreviewData = this.generateLuckySheetReportData(mesGenerateReportDto,mesGenerateReportDto.isPatination(),userInfoDto,reportTpl,true);
+			resPreviewData = this.generateLuckySheetReportData(mesGenerateReportDto,mesGenerateReportDto.isPatination(),userInfoDto,reportTpl,true,true);
 //		}else {
 //			resPreviewData = this.iReportTplFormsService.previewLuckysheetReportFormsData(mesGenerateReportDto, userInfoDto, reportTpl,mesGenerateReportDto.isPatination());
 //		}
@@ -14857,7 +14860,7 @@ public class ReportTplServiceImpl extends ServiceImpl<ReportTplMapper, ReportTpl
 		}
 		mesGenerateReportDto.setSheetIndex(null);
 		mesGenerateReportDto.setIsMobile(YesNoEnum.YES.getCode());
-		ResPreviewData resPreviewData = this.generateLuckySheetReportData(mesGenerateReportDto,true,userInfoDto,reportTpl,true);
+		ResPreviewData resPreviewData = this.generateLuckySheetReportData(mesGenerateReportDto,true,userInfoDto,reportTpl,true,false);
 		MesExportExcel mesExportExcel = new MesExportExcel();
 		if(!ListUtil.isEmpty(resPreviewData.getSheetDatas()))
 		{
@@ -15191,7 +15194,7 @@ public class ReportTplServiceImpl extends ServiceImpl<ReportTplMapper, ReportTpl
 		}
 		mesGenerateReportDto.setIsMobile(YesNoEnum.YES.getCode());
 		mesGenerateReportDto.setIsTask(YesNoEnum.YES.getCode());
-		ResPreviewData resPreviewData = this.generateLuckySheetReportData(mesGenerateReportDto,false,userInfoDto,reportTpl,true);
+		ResPreviewData resPreviewData = this.generateLuckySheetReportData(mesGenerateReportDto,false,userInfoDto,reportTpl,true,true);
 		MesExportExcel mesExportExcel = new MesExportExcel();
 		List<MesSheetConfig> sheetConfigs = new ArrayList<MesSheetConfig>();
 		if(!ListUtil.isEmpty(resPreviewData.getSheetDatas()))
@@ -15348,7 +15351,7 @@ public class ReportTplServiceImpl extends ServiceImpl<ReportTplMapper, ReportTpl
 		ResPreviewData resPreviewData = null;
 //		if(reportTpl.getTplType().intValue() == 1)
 //		{
-			resPreviewData = this.generateLuckySheetReportData(mesGenerateReportDto,mesGenerateReportDto.isPatination(),userInfoDto,reportTpl,true);
+			resPreviewData = this.generateLuckySheetReportData(mesGenerateReportDto,mesGenerateReportDto.isPatination(),userInfoDto,reportTpl,true,true);
 //		}else {
 //			resPreviewData = this.iReportTplFormsService.previewLuckysheetReportFormsData(mesGenerateReportDto, userInfoDto, reportTpl,mesGenerateReportDto.isPatination());
 //		}

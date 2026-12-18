@@ -1058,7 +1058,7 @@ public class LuckysheetUtil {
 		java.awt.Rectangle rec = font.getStringBounds("田", frc).getBounds();
 		double collen = LuckysheetUtil.calculateWidth(columnlen, stc, edc-stc+1);
 		double rows = Math.ceil(width/collen);
-		float poiHeight = (float) ((rec.height+ls) * rows)*(rows>1?1.88f:1f);
+		float poiHeight = (float) Math.floor(((rec.height+ls) * rows)*(rows>1?1.2f:1f));
 		if(poiHeight > 546) {
 			poiHeight = 546;
 		}
